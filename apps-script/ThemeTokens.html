@@ -1,0 +1,166 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Institución demo · Gestión de la Mora — STYLES PREMIUM v2.0
+   Solo presentación. No cambia IDs, clases ni lógica existente.
+   Mantiene el contrato de clases del MVP (.card, .grid-*, .table,
+   .btn-*, .pill, .toast, .modal, .menu, .login-*, .mobile-row...)
+   ============================================================ */
+
+:root{
+  /* Tokens de tema: las vistas consumen variables, no paletas locales. */
+  --theme-bg:#1A1E23;
+  --theme-panel:#3B4048;
+  --theme-text:#FFFFFF;
+  --theme-muted:#7A8089;
+  --theme-light:#ECEFF2;
+  --theme-accent:#FF6B3D;
+  --theme-accent-strong:#D95735;
+  --theme-overlay:rgba(26,30,35,.58);
+  --theme-spinner-track:rgba(236,239,242,.28);
+  --theme-shadow:rgba(0,0,0,.85);
+
+  /* Paleta institucional (compatibilidad con nombres del MVP) */
+  --green:var(--theme-accent-strong);
+  --green2:var(--theme-accent);
+  --green3:var(--theme-accent);
+  --bg:var(--theme-bg);
+  --card:var(--theme-panel);
+  --text:var(--theme-text);
+  --muted:var(--theme-muted);
+  --border:rgba(255,255,255,.09);
+  --lightbg:var(--theme-light);
+  --lightcard:var(--theme-light);
+  --lighttext:var(--theme-bg);
+  --danger:#c0392b;
+  --warn:#c9871a;
+  --ok:#12a06a;
+  --radius:20px;
+  --shadow:0 18px 46px -18px rgba(0,0,0,.65);
+
+  /* Tokens premium */
+  --surface:var(--theme-panel);
+  --surface-2:rgba(255,255,255,.045);
+  --surface-hover:rgba(25,195,125,.10);
+  --stroke:rgba(255,255,255,.10);
+  --stroke-strong:rgba(25,195,125,.35);
+  --grad-brand:linear-gradient(135deg,var(--green) 0%,var(--green2) 55%,var(--green3) 100%);
+  --grad-surface:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));
+  --glow:0 0 0 1px rgba(25,195,125,.18),0 14px 40px -18px rgba(25,195,125,.55);
+  --ring:0 0 0 3px rgba(25,195,125,.28);
+  --font-head:'Sora',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  --font-body:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  --t-fast:.16s cubic-bezier(.4,0,.2,1);
+  --t:.26s cubic-bezier(.4,0,.2,1);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:.005em;
+}
+body.theme-dark{
+  color:var(--text);
+  background:
+    radial-gradient(1100px 620px at 12% -8%,rgba(25,195,125,.16),transparent 60%),
+    radial-gradient(900px 560px at 92% 4%,rgba(0,85,59,.42),transparent 62%),
+    linear-gradient(160deg,#04100b,#071c14 55%,#040d09);
+  background-attachment:fixed;
+}
+body.theme-light{
+  --theme-text:#12251b;
+  --theme-muted:#536259;
+  color:var(--lighttext);
+  background:
+    radial-gradient(900px 500px at 10% -10%,rgba(25,195,125,.14),transparent 60%),
+    linear-gradient(180deg,#f7fbf9,#eef5f1);
+  background-attachment:fixed;
+}
+/* Cada tema se resuelve mediante tokens y conserva las clases legadas. */
+body.theme-dark[data-theme="mega_platinum_dark"]{
+  color:var(--theme-text);
+  background:var(--theme-bg);
+}
+body[data-accent="blue"]{--theme-accent:#4387f5;--theme-accent-strong:#2f68c8}
+body[data-accent="violet"]{--theme-accent:#a36cf5;--theme-accent-strong:#7847c6}
+body[data-density="compact"]{--radius:14px}
+body[data-density="compact"] .card{padding:14px}
+body[data-density="compact"] .grid{gap:10px}
+body[data-theme="mega_platinum_dark"]{
+  --surface:var(--theme-panel);
+  --surface-2:rgba(255,255,255,.06);
+  --surface-hover:rgba(255,107,61,.14);
+  --stroke:rgba(255,255,255,.13);
+  --stroke-strong:rgba(255,107,61,.55);
+  --grad-brand:linear-gradient(135deg,var(--theme-accent-strong),var(--theme-accent));
+  --glow:0 0 0 1px rgba(255,107,61,.24),0 14px 40px -18px rgba(255,107,61,.55);
+  --ring:0 0 0 3px rgba(255,107,61,.30);
+}
+h1,h2,h3,h4{font-family:var(--font-head);letter-spacing:-.018em;margin:0}
+.hidden{display:none!important}
+::selection{background:rgba(25,195,125,.28)}
+
+/* Scrollbars */
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:99px}
+body.theme-light *::-webkit-scrollbar-thumb{background:rgba(12,26,21,.16)}
+*::-webkit-scrollbar-track{background:transparent}
+
+/* ===================== LOGIN ===================== */
+.login-screen{
+  min-height:100vh;min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  position:relative;overflow:hidden;
+}
+.login-screen::before{
+  content:'';position:absolute;inset:-40% -10% auto -10%;height:75%;
+  background:conic-gradient(from 180deg at 50% 50%,rgba(25,195,125,.14),transparent 35%,rgba(0,85,59,.24),transparent 75%);
+  filter:blur(70px);animation:auraFloat 18s ease-in-out infinite alternate;pointer-events:none;
+}
+@keyframes auraFloat{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
+.login-card{
+  position:relative;z-index:1;width:100%;max-width:452px;padding:32px 28px 26px;
+  border-radius:28px;background:var(--surface);border:1px solid var(--stroke);
+  box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(140%);
+  animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both;
+}
+.login-card::after{
+  content:'';position:absolute;inset:0;border-radius:28px;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(25,195,125,.55),transparent 45%,rgba(255,255,255,.12));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.theme-light .login-card{background:rgba(255,255,255,.92);border:1px solid #dfe9e4}
+
+.brand-block{text-align:center}
+.brand-block h1{font-size:26px;font-weight:800;margin:0}
+.brand-block h2{font-size:15px;font-weight:600;margin:6px 0 2px;color:var(--green3)}
+.theme-light .brand-block h2{color:var(--green)}
+.brand-block p{font-size:13px;margin:0 0 12px}
+.brand-badge{
+  width:72px;height:72px;border-radius:24px;margin:0 auto 14px;display:grid;place-items:center;
+  background:var(--grad-brand);color:#fff;font-weight:800;box-shadow:var(--glow);
+}
+.brand-badge.small{width:44px;height:44px;border-radius:15px;margin:0}
+.alpha-badge{
+  display:inline-block;padding:7px 14px;border-radius:999px;font-size:11.5px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(25,195,125,.12);border:1px solid rgba(25,195,125,.32);color:#8ff0c4;
+}
+.theme-light .alpha-badge{color:var(--green);background:#e7f6ef;border-color:#bfe4d3}
+body[data-theme="mega_platinum_light"]{--theme-bg:#f6f7f8;--theme-panel:#ffffff;--theme-text:#1a1e23;--theme-muted:#69717a;--theme-light:#ffffff;--theme-accent:#ff8a00;--theme-accent-strong:#d96800;--theme-overlay:rgba(246,247,248,.74);--theme-spinner-track:rgba(26,30,35,.18);--theme-shadow:rgba(27,31,36,.20);--surface:#fff;--surface-2:#eef0f2;--surface-hover:#fff0db;--stroke:rgba(26,30,35,.14);--stroke-strong:rgba(217,104,0,.48);--lighttext:#1a1e23}body[data-theme="municipalidad_sps_light"]{--theme-bg:#f4f8f5;--theme-panel:#fff;--theme-text:#11251b;--theme-muted:#527060;--theme-light:#fff;--theme-accent:#168a56;--theme-accent-strong:#075c38;--theme-overlay:rgba(244,248,245,.76);--theme-spinner-track:rgba(7,92,56,.18);--theme-shadow:rgba(7,92,56,.22);--surface:#fff;--surface-2:#eaf4ee;--surface-hover:#dff2e7;--stroke:rgba(7,92,56,.16);--stroke-strong:rgba(7,92,56,.48);--lighttext:#11251b}body[data-theme="municipalidad_sps_dark"]{--theme-bg:#07150f;--theme-panel:#10251a;--theme-text:#f5fff8;--theme-muted:#a1b8aa;--theme-light:#e9f4ec;--theme-accent:#34b46e;--theme-accent-strong:#157847;--theme-overlay:rgba(4,13,9,.68);--theme-spinner-track:rgba(245,255,248,.23);--theme-shadow:rgba(0,0,0,.82);--surface:#10251a;--surface-2:rgba(255,255,255,.06);--surface-hover:rgba(52,180,110,.14);--stroke:rgba(255,255,255,.12);--stroke-strong:rgba(52,180,110,.48)}body[data-theme="mega_platinum_light"] .sidebar,body[data-theme="municipalidad_sps_light"] .sidebar{background:rgba(255,255,255,.94)}body[data-theme="mega_platinum_light"] .table th,body[data-theme="municipalidad_sps_light"] .table th{background:var(--theme-panel);color:var(--theme-muted)}
+
+/* Temas institucionales: todo acento se deriva de tokens del tema activo. */
+body[data-theme="mega_platinum_dark"]{--theme-bg:#1a1e23;--theme-panel:#2a3038;--theme-text:#fff;--theme-muted:#aeb5be;--theme-accent:#ff8a00;--theme-accent-strong:#d96800;--theme-accent-rgb:255,138,0;--surface:#2a3038;--surface-2:rgba(255,255,255,.055);--surface-hover:rgba(255,138,0,.14);--stroke:rgba(255,255,255,.12);--stroke-strong:rgba(255,138,0,.52);--grad-brand:linear-gradient(135deg,var(--theme-accent-strong),var(--theme-accent));--glow:0 0 0 1px rgba(var(--theme-accent-rgb),.24),0 14px 40px -18px rgba(var(--theme-accent-rgb),.55);--ring:0 0 0 3px rgba(var(--theme-accent-rgb),.30);background:linear-gradient(160deg,#16191e,#20252d 55%,#12151a)}
+body[data-theme="mega_platinum_light"]{--theme-accent-rgb:255,138,0;--grad-brand:linear-gradient(135deg,var(--theme-accent-strong),var(--theme-accent));--glow:0 0 0 1px rgba(var(--theme-accent-rgb),.20),0 14px 34px -20px rgba(var(--theme-accent-rgb),.40);--ring:0 0 0 3px rgba(var(--theme-accent-rgb),.25)}
+body[data-theme="municipalidad_sps_light"]{--theme-accent-rgb:22,138,86;--grad-brand:linear-gradient(135deg,var(--theme-accent-strong),var(--theme-accent));--glow:0 0 0 1px rgba(var(--theme-accent-rgb),.20),0 14px 34px -20px rgba(var(--theme-accent-rgb),.40);--ring:0 0 0 3px rgba(var(--theme-accent-rgb),.25);background:linear-gradient(180deg,#fbfdfb,#eef6f0)}
+body[data-theme="municipalidad_sps_dark"]{--theme-accent-rgb:52,180,110;--grad-brand:linear-gradient(135deg,var(--theme-accent-strong),var(--theme-accent));--glow:0 0 0 1px rgba(var(--theme-accent-rgb),.24),0 14px 40px -18px rgba(var(--theme-accent-rgb),.55);--ring:0 0 0 3px rgba(var(--theme-accent-rgb),.30);background:linear-gradient(160deg,#07150f,#0d2217 55%,#040d09)}
+body[data-theme] ::selection{background:rgba(var(--theme-accent-rgb),.30)}
+</style>

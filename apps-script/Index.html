@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1A1E23">
+  <meta name="description" content="Plataforma web institucional para la gestión integral de cobros y cartera de morosidad — Institución demo, Unidad de Gestión de la Mora.">
+  <title><?= appName ?></title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <?!= include('ThemeTokens'); ?>
+  <?!= include('LayoutStyles'); ?>
+  <?!= include('ComponentStyles'); ?>
+</head>
+<body class="theme-dark" data-theme="mega_platinum_dark">
+<div id="app">
+  <!-- ==================== LOGIN ==================== -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-block">
+        <div class="brand-badge logo-badge">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIHJ4PSIxNCIgZmlsbD0iIzE5MjgzMiIvPjxwYXRoIGQ9Ik0xNiA1OFY0M2gxMHYxNXptMTkgMFYzMmgxMHYyNnptMTkgMFYyMGgxMHYzOHoiIGZpbGw9IiNmZjgxNGIiLz48L3N2Zz4=" alt="Institución demo" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='grid';};this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIHJ4PSIxNCIgZmlsbD0iIzE5MjgzMiIvPjxwYXRoIGQ9Ik0xNiA1OFY0M2gxMHYxNXptMTkgMFYzMmgxMHYyNnptMTkgMFYyMGgxMHYzOHoiIGZpbGw9IiNmZjgxNGIiLz48L3N2Zz4=';">
+          <span class="logo-fallback">IN</span>
+        </div>
+        <h1><?= companyName ?></h1>
+        <h2><?= moduleName ?></h2>
+        <p>Unidad de Gestión de la Mora</p>
+      </div>
+      <div class="login-form">
+        <label for="login-user">Usuario</label>
+        <input id="login-user" type="text" autocomplete="username" placeholder="usuario institucional" autocapitalize="none" spellcheck="false">
+        <label for="login-pass">Contraseña</label>
+        <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••">
+        <button id="btn-login" class="btn btn-primary">Ingresar</button>
+        <button id="btn-reset-own" class="btn btn-ghost">Restablecer contraseña</button>
+      </div>
+      <div id="login-message" class="message" role="status" aria-live="polite"></div>
+      <p class="login-foot">Acceso autorizado únicamente para personal interno. Se registra ubicación y dispositivo por trazabilidad.</p>
+    </div>
+  </section>
+
+  <!-- ==================== APP SHELL ==================== -->
+  <section id="main-shell" class="hidden app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge small logo-badge">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIHJ4PSIxNCIgZmlsbD0iIzE5MjgzMiIvPjxwYXRoIGQ9Ik0xNiA1OFY0M2gxMHYxNXptMTkgMFYzMmgxMHYyNnptMTkgMFYyMGgxMHYzOHoiIGZpbGw9IiNmZjgxNGIiLz48L3N2Zz4=" alt="Institución demo" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='grid';};this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIHJ4PSIxNCIgZmlsbD0iIzE5MjgzMiIvPjxwYXRoIGQ9Ik0xNiA1OFY0M2gxMHYxNXptMTkgMFYzMmgxMHYyNnptMTkgMFYyMGgxMHYzOHoiIGZpbGw9IiNmZjgxNGIiLz48L3N2Zz4=';">
+          <span class="logo-fallback">IN</span>
+        </div>
+        <strong>Institución demo</strong>
+        <small>Gestión de la Mora</small>
+      </div>
+      <nav id="menu" class="menu" aria-label="Menú principal"></nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="view-title">Expedientes</h2>
+          <p id="view-subtitle">Módulo de Gestión de Cobranza</p>
+        </div>
+        <div class="top-actions">
+          <button id="btn-sidebar" class="icon-btn" title="Menú" aria-label="Abrir menú">☰</button>
+          <button id="btn-notifs" class="icon-btn" title="Notificaciones" aria-label="Notificaciones">🔔</button>
+          <span id="clock" class="pill"></span>
+          <span id="user-pill" class="pill"></span>
+          <button id="btn-logout" class="btn btn-ghost">Salir</button>
+        </div>
+      </header>
+      <section id="view-container"></section>
+    </main>
+  </section>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><div id="modal-content"></div></div></div>
+  <div id="toast-wrap" class="toast-wrap" role="status" aria-live="polite"></div>
+  <div id="app-loading" class="app-loading hidden" role="status" aria-live="polite"><div class="app-loading-card"><img class="institutional-loader-gif" alt="Cargando" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIHJ4PSIxNCIgZmlsbD0iIzE5MjgzMiIvPjxwYXRoIGQ9Ik0xNiA1OFY0M2gxMHYxNXptMTkgMFYzMmgxMHYyNnptMTkgMFYyMGgxMHYzOHoiIGZpbGw9IiNmZjgxNGIiLz48L3N2Zz4="><span id="app-loading-check" class="app-loading-check hidden">✓</span><strong id="app-loading-text">Procesando...</strong><span id="app-loading-step">Espere un momento...</span></div></div>
+</div>
+<?!= include('FrontendCore'); ?>
+<?!= include('FrontendComponents'); ?>
+<?!= include('ViewExpedienteSearch'); ?>
+<?!= include('ViewExpedienteCRM'); ?>
+<?!= include('ViewExpedienteDocumentos'); ?>
+<?!= include('ViewRegistroCobranza'); ?>
+<?!= include('ViewCartera'); ?>
+<?!= include('ViewHistorico'); ?>
+<?!= include('ViewDashboard'); ?>
+<?!= include('ViewPerfil'); ?>
+<?!= include('ViewConfiguracion'); ?>
+<?!= include('ViewAdministracion'); ?>
+<?!= include('NotificationCenter'); ?>
+</body>
+</html>
